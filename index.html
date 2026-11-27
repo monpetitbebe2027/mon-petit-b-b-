@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4ece5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mon petit bébé">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Mon petit bébé – Carnet de grossesse</title>
+<style>
+:root{--bg:#faf7f3;--paper:#fffdfa;--beige:#f2e9e1;--beige2:#e8d9cd;--rose:#d8b8b0;--rose2:#b98782;--ink:#574a43;--muted:#927f73;--line:#e7ddd5;--shadow:0 7px 24px #70584a12}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit} button{cursor:pointer}
+header{padding:calc(18px + env(safe-area-inset-top)) 18px 16px;background:linear-gradient(145deg,#f4ece5,#eadbd1);border-radius:0 0 28px 28px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-family:Georgia,serif;font-size:25px;line-height:1.1}.sub{color:var(--muted);font-size:12px;margin-top:5px}.avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff9;font-size:22px}
+.term{margin-top:17px;background:#fff9;border:1px solid #fff9;border-radius:18px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center}.term b{font-size:15px}.term small{display:block;color:var(--muted);margin-top:3px}.term strong{font-family:Georgia,serif;font-size:19px;color:var(--rose2)}
+main{padding:18px 16px 100px;max-width:760px;margin:auto}.welcome{font-family:Georgia,serif;font-size:22px;margin:6px 2px 4px}.hint{font-size:13px;color:var(--muted);margin:0 2px 16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;min-height:112px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px}.tile .ico{font-size:23px}.tile b{font-size:14px}.tile small{color:var(--muted);font-size:12px;line-height:1.3}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:var(--shadow)}
+h2{font-family:Georgia,serif;font-weight:500;font-size:24px;margin:6px 0 14px}h3{font-size:15px;margin:15px 0 9px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}
+.btn{border:0;border-radius:13px;padding:11px 14px;background:var(--beige);font-weight:600;font-size:13px}.btn.primary{background:var(--rose2);color:white}.btn.ghost{background:transparent;border:1px solid var(--line)}.btn.danger{background:#f7e7e4;color:#9a4f49}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px;outline:none}textarea{min-height:80px;resize:vertical}input[type=file]{padding:9px;background:#fff}input[type=checkbox]{width:auto}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.full{grid-column:1/-1}
+.item{border:1px solid var(--line);border-radius:13px;padding:12px;margin:8px 0;background:#fff}.item b{font-size:14px}.item small{display:block;color:var(--muted);margin-top:4px;white-space:pre-wrap}.empty{color:var(--muted);font-size:13px;padding:14px;text-align:center;background:#fff;border-radius:12px}
+.back{background:none;border:0;color:var(--rose2);padding:4px 0 12px;font-weight:700}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fffdf9ed;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 10px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:5}
+.nav button{border:0;background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}.nav button span{font-size:19px}.nav button.active{color:var(--rose2);font-weight:700}
+.progress{height:8px;background:var(--beige);border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--rose2);border-radius:20px}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{border-bottom:1px solid var(--line);padding:9px 5px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600}
+.photo{max-width:100%;border-radius:12px;margin-top:8px}.tiny{font-size:11px;color:var(--muted);line-height:1.45}.hidden{display:none!important}.pill{display:inline-block;background:var(--beige);border-radius:20px;padding:5px 9px;font-size:11px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 4px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding-top:25px}.tile{min-height:130px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div><div class="brand">Mon petit bébé ♡</div><div class="sub">Mon carnet de grossesse</div></div><div class="avatar">🌷</div></div>
+ <div class="term"><div><b>Mon terme prévu</b><small>Une jolie aventure jusqu'à la rencontre</small></div><strong>27 avril 2027</strong></div>
+</header>
+<main id="app"></main>
+<nav class="nav">
+ <button data-nav="home" class="active"><span>⌂</span>Accueil</button>
+ <button data-nav="documents"><span>▤</span>Documents</button>
+ <button data-nav="calendar"><span>▦</span>Agenda</button>
+ <button data-nav="weeks"><span>♡</span>Semaines</button>
+ <button data-nav="more"><span>✿</span>Plus</button>
+</nav>
+<script>
+const EDD = new Date('2027-04-27T12:00:00');
+const DB_NAME='mon-petit-bebe-db', STORE='records';
+let db, page='home';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>reject(r.error)})}
+function all(){return new Promise((res,rej)=>{let r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function put(x){return new Promise((res,rej)=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).put(x);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function del(id){return new Promise((res,rej)=>{let r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(Number(id));r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}
+const dateFR=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-FR');
+function age(){let today=new Date();today.setHours(12,0,0,0);let days=Math.max(0,Math.floor((EDD-today)/86400000));let passed=280-days;return {days,week:Math.floor(passed/7),day:passed%7,passed}}
+function nav(p){page=p;render()}
+function tile(icon,title,desc,p){return `<button class="tile" onclick="nav('${p}')"><span class="ico">${icon}</span><b>${title}</b><small>${desc}</small></button>`}
+function shell(title,body){return `<button class="back" onclick="nav('home')">← Retour à l'accueil</button><h2>${title}</h2>${body}`}
+async function render(){
+ const records=await all();let out='';
+ if(page==='home'){
+  const a=age();let pct=Math.min(100,Math.max(0,a.passed/280*100));
+  out=`<div class="welcome">Bonjour, future maman ♡</div><p class="hint">Tous tes souvenirs et ton suivi au même endroit.</p>
+  <div class="panel"><div class="row between"><b>Le chemin vers bébé</b><span class="pill">${a.days} jours avant le terme</span></div><p class="tiny">Progression calculée à partir du terme du 27 avril 2027.</p><div class="progress"><i style="width:${pct}%"></i></div></div>
+  <div class="grid">
+  ${tile('🧪','Mes analyses','Prises de sang et résultats','documents')}
+  ${tile('🩻','Mes échographies','Photos et comptes rendus','scans')}
+  ${tile('🗓️','Mes rendez-vous','Agenda et notes médicales','calendar')}
+  ${tile('🤰','Ma grossesse','Suivi semaine par semaine','weeks')}
+  ${tile('💊','Mes traitements','Prescriptions et consignes','meds')}
+  ${tile('⚖️','Mon poids','Historique et courbe','weight')}
+  ${tile('👣','Mouvements de bébé','Mes observations','movements')}
+  ${tile('🎀','Mes souvenirs','Photos et petits moments','memories')}
+  ${tile('💾','Sauvegarde','Exporter ou restaurer mes données','backup')}
+  </div><footer>Un carnet privé, conservé sur cet appareil.</footer>`;
+ } else if(page==='documents'||page==='scans'){
+  const type=page==='documents'?'Analyse / prise de sang':'Échographie / examen';
+  const arr=records.filter(x=>x.kind===page);
+  out=shell(page==='documents'?'Mes analyses':'Mes échographies',`
+   <div class="panel"><form id="docform"><label>Nom du document</label><input name="title" required placeholder="Ex. Bilan sanguin du 27/11"><div class="formgrid"><div><label>Date</label><input name="date" type="date" required></div><div><label>Type</label><select name="category"><option>${type}</option><option>Compte rendu</option><option>Autre examen</option></select></div></div><label>Notes (facultatif)</label><textarea name="notes" placeholder="Laboratoire, résultats à revoir avec le professionnel…"></textarea><label>Ajouter le fichier ou la photo</label><input name="file" type="file" accept="image/*,.pdf"><button class="btn primary" style="margin-top:12px">Enregistrer le document</button></form></div>
+   <h3>Mes documents enregistrés</h3>${listItems(arr,x=>`<b>${esc(x.title)}</b><small>${dateFR(x.date)} · ${esc(x.category||'Document')} ${x.fileName?'· '+esc(x.fileName):''}<br>${esc(x.notes||'')}</small>${x.fileType?.startsWith('image/')?`<img class="photo" src="${x.fileUrl}">`:''}${x.fileType==='application/pdf'?`<button class="btn" onclick="openFile(${x.id})">Ouvrir le PDF</button>`:''}`)}`);
+  $('#docform').onsubmit=async e=>{e.preventDefault();let f=e.target.file.files[0];await put({kind:page,title:e.target.title.value,date:e.target.date.value,category:e.target.category.value,notes:e.target.notes.value,file:f||null,fileName:f?.name,fileType:f?.type});render()};
+ } else if(page==='calendar'){
+  const arr=records.filter(x=>x.kind==='appointment').sort((a,b)=>a.date.localeCompare(b.date));
+  out=shell('Mes rendez-vous',`<div class="panel"><form id="f"><div class="formgrid"><div><label>Date</label><input name="date" type="date" required></div><div><label>Heure</label><input name="time" type="time"></div></div><label>Rendez-vous / professionnel</label><input name="title" required placeholder="Ex. Consultation sage-femme"><label>Lieu / coordonnées</label><input name="place" placeholder="Maternité, cabinet…"><label>Questions à poser / notes</label><textarea name="notes"></textarea><button class="btn primary" style="margin-top:12px">Ajouter le rendez-vous</button></form></div><h3>Mon calendrier</h3>${listItems(arr,x=>`<b>${dateFR(x.date)} ${esc(x.time||'')}</b><small>${esc(x.title)} · ${esc(x.place||'')}<br>${esc(x.notes||'')}</small>`)}`);
+  $('#f').onsubmit=async e=>{e.preventDefault();await put({kind:'appointment',date:e.target.date.value,time:e.target.time.value,title:e.target.title.value,place:e.target.place.value,notes:e.target.notes.value});render()};
+ } else if(page==='weeks'){
+  const a=age(), current=Math.min(40,Math.max(1,a.week+1));
+  const arr=records.filter(x=>x.kind==='week').sort((a,b)=>a.week-b.week);
+  out=shell('Mon suivi semaine par semaine',`<div class="panel"><span class="pill">Semaine actuelle estimée</span><h3>Semaine ${current}</h3><p class="tiny">Le numéro de semaine est calculé à partir du terme indiqué. Confirme toujours le terme et le terme en SA avec ton équipe médicale.</p><div class="progress"><i style="width:${a.passed/280*100}%"></i></div></div>
+  <div class="panel"><form id="f"><label>Choisir la semaine</label><select name="week">${Array.from({length:40},(_,i)=>`<option value="${i+1}" ${i+1===current?'selected':''}>Semaine ${i+1}</option>`).join('')}</select><label>Comment je me sens ?</label><textarea name="feel" placeholder="Symptômes, énergie, humeur…"></textarea><label>Évolution et petits moments</label><textarea name="baby" placeholder="Ce que je remarque cette semaine…"></textarea><label>Questions pour mon prochain rendez-vous</label><textarea name="questions"></textarea><button class="btn primary" style="margin-top:12px">Enregistrer ma semaine</button></form></div><h3>Mes notes précédentes</h3>${listItems(arr,x=>`<b>Semaine ${x.week}</b><small>${esc(x.feel||'')}<br>${esc(x.baby||'')}<br>Questions : ${esc(x.questions||'')}</small>`)}`);
+  $('#f').onsubmit=async e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));await put({kind:'week',week:+v.week,feel:v.feel,baby:v.baby,questions:v.questions});render()};
+ } else if(page==='meds'){
+  const arr=records.filter(x=>x.kind==='med').sort((a,b)=>(b.start||'').localeCompare(a.start||''));
+  out=shell('Mes traitements prescrits',`<p class="tiny">À renseigner selon l'ordonnance et les consignes du professionnel de santé. Ne commence, n'arrête ou ne modifie pas un traitement sans avis médical.</p><div class="panel"><form id="f"><label>Nom du médicament / traitement</label><input name="title" required><div class="formgrid"><div><label>Dosage prescrit</label><input name="dose"></div><div><label>Fréquence / consignes</label><input name="how"></div><div><label>Date de début</label><input name="start" type="date"></div><div><label>Date de fin</label><input name="end" type="date"></div></div><label>Prescripteur / notes</label><textarea name="notes"></textarea><button class="btn primary" style="margin-top:12px">Enregistrer</button></form></div>${listItems(arr,x=>`<b>${esc(x.title)}</b><small>${esc(x.dose||'')} · ${esc(x.how||'')}<br>Du ${esc(x.start||'—')} au ${esc(x.end||'—')}<br>${esc(x.notes||'')}</small>`)}`);
+  $('#f').onsubmit=async e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));await put({kind:'med',...v});render()};
+ } else if(page==='weight'){
+  const arr=records.filter(x=>x.kind==='weight').sort((a,b)=>a.date.localeCompare(b.date));
+  let rows=arr.map(x=>`<tr><td>${dateFR(x.date)}</td><td>${esc(x.term||'')}</td><td>${esc(x.value)} kg</td><td>${esc(x.note||'')}</td></tr>`).join('');
+  let points=arr.map(x=>Number(x.value)).filter(Number.isFinite);let min=Math.min(...points),max=Math.max(...points);
+  let chart=points.length>1?`<div class="tiny">Évolution enregistrée : ${min} à ${max} kg · ${points.length} mesures</div><div class="progress"><i style="width:${max===min?50:Math.min(100,Math.max(4,(points.at(-1)-min)/(max-min)*100))}%"></i></div>`:'<p class="tiny">Ajoute au moins deux mesures pour visualiser ton évolution.</p>';
+  out=shell('Mon suivi de poids',`<div class="panel"><form id="f"><div class="formgrid"><div><label>Date</label><input name="date" type="date" required></div><div><label>Poids (kg)</label><input name="value" type="number" step=".1" required></div></div><label>Terme en SA (facultatif)</label><input name="term" placeholder="Ex. 20 SA + 2"><label>Remarque</label><input name="note"><button class="btn primary" style="margin-top:12px">Ajouter une mesure</button></form></div><div class="panel"><h3>Mes mesures</h3>${arr.length?`<table><thead><tr><th>Date</th><th>Terme</th><th>Poids</th><th>Note</th></tr></thead><tbody>${rows}</tbody></table>${chart}`:'<div class="empty">Aucune mesure pour le moment.</div>'}</div><p class="tiny">Les variations de poids sont à interpréter avec ton professionnel de santé.</p>`);
+  $('#f').onsubmit=async e=>{e.preventDefault();let v=Object.fromEntries(new FormData(e.target));await put({kind:'weight',...v});render()};
+ } else if(page==='movements'){
+  const arr=records.filter(x=>x.kind==='movement').sort((a,b)=>b.date.localeCompare(a.date));
+  out=shell('Les mouvements de bébé',`<p class="tiny">Note tes observations et les consignes personnalisées de ta maternité. Si les mouvements diminuent, sont absents ou changent nettement par rapport à l'habitude de ton bébé, contacte sans attendre la maternité ou ton professionnel de santé. N'attends pas le lendemain.</p><div class="panel"><form id="f"><label>Date</label><input name="date" type="date" required><label>Ce que j'ai remarqué</label><textarea name="note" required placeholder="Moments de la journée, sensations, changement inhabituel…"></textarea><button class="btn primary" style="margin-top:12px">Enregistrer mon observation</button></form></div>${listItems(arr,x=>`<b>${dateFR(x.date)}</b><small>${esc(x.note)}</small>`)}`);
+  $('#f').onsubmit=async e=>{e.preventDefault();await put({kind:'movement',date:e.target.date.value,note:e.target.note.value});render()};
+ } else if(page==='memories'){
+  const arr=records.filter(x=>x.kind==='memory').sort((a,b)=>b.date.localeCompare(a.date));
+  out=shell('Mes souvenirs de bébé',`<div class="panel"><form id="f"><label>Mon souvenir / petit mot</label><input name="title" required placeholder="Ex. La première fois que j'ai senti bébé"><label>Date</label><input name="date" type="date"><label>Mon texte</label><textarea name="note"></textarea><label>Ajouter une photo</label><input name="file" type="file" accept="image/*"><button class="btn primary" style="margin-top:12px">Garder ce souvenir</button></form></div>${listItems(arr,x=>`<b>${esc(x.title)}</b><small>${x.date?dateFR(x.date):''}<br>${esc(x.note||'')}</small>${x.fileUrl?`<img class="photo" src="${x.fileUrl}">`:''}`)}`);
+  $('#f').onsubmit=async e=>{e.preventDefault();let f=e.target.file.files[0];await put({kind:'memory',title:e.target.title.value,date:e.target.date.value,note:e.target.note.value,file:f||null,fileName:f?.name,fileType:f?.type});render()};
+ } else if(page==='backup'){
+  out=shell('Sauvegarder mes données',`<div class="panel"><h3>Exporter une sauvegarde</h3><p class="tiny">Crée un fichier de sauvegarde contenant tes notes et les documents que tu as ajoutés. Conserve-le dans Fichiers ou iCloud Drive. Les données restent sur cet appareil tant que tu ne les exportes pas.</p><button class="btn primary" onclick="exportData()">Exporter ma sauvegarde</button></div><div class="panel"><h3>Restaurer une sauvegarde</h3><label>Choisir un fichier JSON exporté depuis l'application</label><input id="restore" type="file" accept=".json,application/json"><button class="btn" onclick="importData()" style="margin-top:10px">Restaurer</button></div><div class="panel"><h3>Confidentialité</h3><p class="tiny">Cette version enregistre les données dans le stockage local du navigateur sur ton iPad. Elles ne sont pas envoyées à un compte médical ni synchronisées automatiquement. Fais régulièrement une sauvegarde et évite d'utiliser un appareil partagé.</p></div>`);
+ } else {
+  out=`<div class="welcome">Tout mon petit univers ♡</div><p class="hint">Retrouve les autres rubriques de ton carnet.</p><div class="grid">${tile('🩻','Échographies','Images et comptes rendus','scans')}${tile('💊','Traitements','Médicaments prescrits','meds')}${tile('⚖️','Courbe de poids','Mes mesures','weight')}${tile('👣','Mouvements','Mes observations','movements')}${tile('🎀','Souvenirs','Photos et messages','memories')}${tile('💾','Sauvegarde','Exporter mes données','backup')}</div>`;
+ }
+ $('#app').innerHTML=out;
+ document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===page||(page==='scans'||page==='meds'||page==='weight'||page==='movements'||page==='memories'||page==='backup')&&b.dataset.nav==='more'));
+}
+function listItems(arr,renderOne){return arr.length?arr.map(x=>`<div class="item">${renderOne(x)}<div class="row" style="margin-top:8px"><button class="btn danger" onclick="removeItem(${x.id})">Supprimer</button></div></div>`).join(''):'<div class="empty">Rien d'enregistré pour le moment.</div>'}
+async function removeItem(id){if(confirm('Supprimer cet élément ?')){await del(id);render()}}
+async function openFile(id){let x=(await all()).find(x=>x.id===id);if(x?.file){let u=URL.createObjectURL(x.file);window.open(u,'_blank')}}
+async function exportData(){let a=await all();let serial=[];for(let x of a){let y={...x};if(y.file){y.fileData=await blobToData(y.file);delete y.file}serial.push(y)}let blob=new Blob([JSON.stringify(serial)],{type:'application/json'});download(blob,'mon-petit-bebe-sauvegarde.json')}
+function blobToData(b){return new Promise(r=>{let fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)})}
+function download(blob,name){let u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),3000)}
+async function importData(){let f=$('#restore').files[0];if(!f)return alert('Choisis d’abord un fichier de sauvegarde.');try{let data=JSON.parse(await f.text());for(let x of data){if(x.fileData){let res=await fetch(x.fileData);x.file=await res.blob();delete x.fileData}delete x.id;await put(x)}alert('Sauvegarde restaurée.');render()}catch(e){alert('Impossible de lire ce fichier de sauvegarde.')}}
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.nav)));
+openDB().then(render).catch(()=>{$('#app').innerHTML='<p>Le stockage local ne semble pas disponible dans ce navigateur. Ouvre cette application dans Safari.</p>'});
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

@@ -1,0 +1,9 @@
+{
+  "name": "Mon petit bébé – Carnet de grossesse",
+  "short_name": "Mon petit bébé",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf7f3",
+  "theme_color": "#f4ece5",
+  "description": "Carnet personnel de suivi de grossesse"
+}

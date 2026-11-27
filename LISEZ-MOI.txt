@@ -1,0 +1,20 @@
+MON PETIT BÉBÉ — APPLICATION WEB PROGRESSIVE
+
+Contenu :
+- index.html : application interactive
+- manifest.webmanifest et sw.js : installation et fonctionnement hors ligne après première visite
+
+IMPORTANT — installation sur iPad :
+Pour qu'une application web puisse être ajoutée à l'écran d'accueil et s'ouvrir en plein écran sur iPad, les fichiers doivent être publiés sur une adresse HTTPS.
+Ce dossier ne contient pas de compte hébergeur et n'est pas publié sur Internet automatiquement.
+
+Étapes :
+1. Publier le contenu de ce dossier sur un hébergement HTTPS (par exemple GitHub Pages).
+2. Ouvrir l'adresse HTTPS dans Safari sur l'iPad.
+3. Toucher Partager, puis « Sur l'écran d'accueil ».
+4. Activer « Ouvrir comme app web » si l'option apparaît, puis toucher Ajouter.
+
+Données et confidentialité :
+Les notes, entrées et fichiers ajoutés sont stockés localement dans le navigateur de l'appareil (IndexedDB). Ils ne sont pas envoyés à un serveur par cette application. Exporter régulièrement une sauvegarde depuis la rubrique « Plus > Sauvegarde ». Éviter d'effacer les données du site sans avoir exporté une sauvegarde.
+
+Cette application est un carnet personnel, pas un dispositif médical. Elle ne pose aucun diagnostic et ne remplace pas les consignes de la maternité ou des professionnels de santé.
