@@ -147,7 +147,7 @@ document.addEventListener('click', function(e) {
   }
 
 });
-                                  openDB().then(render).catch(()=>{$('#app').innerHTML='<p>Le stockage local ne semble pas disponible dans ce navigateur. Ouvre cette application dans Safari.</p>'});
+openDB().then(render).catch(e=>{$('#app').innerHTML='<div style="padding:20px;color:red"><h2>Erreur de chargement</h2><p>'+String(e.message||e)+'</p></div>'});
 if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
